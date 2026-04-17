@@ -1,0 +1,18 @@
+{
+  "name": "Fast Desktop with Browser",
+  "image": "mcr.microsoft.com/devcontainers/base:debian",
+  "features": {
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "password"
+    }
+  },
+  "forwardPorts":[6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Desktop UI (Web)",
+      "onAutoForward": "notify",
+      "requireLocalPort": false
+    }
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y chromium && mkdir -p .browser_data && rm -rf ~/.config/chromium && ln -s $(pwd)/.browser_data ~/.config/chromium"
+}
